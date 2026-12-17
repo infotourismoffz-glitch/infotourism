@@ -50,11 +50,14 @@ function HomePage() {
     <>
       <main>
         <section className="hero" id="home">
-          <img
-            alt="The art of driving. Your journey, your way. Book your ride or explore the fleet for city, family, group, and outstation travel."
-            className="hero__image"
-            src="/home-banner-requested.png"
-          />
+          <picture className="hero__picture">
+            <source media="(max-width: 760px)" srcSet="/home-banner-mobile.png" />
+            <img
+              alt="The art of driving. Your journey, your way. Book your ride or explore the fleet for city, family, group, and outstation travel."
+              className="hero__image"
+              src="/home-banner-requested.png"
+            />
+          </picture>
           <a
             aria-label="Book your ride on WhatsApp"
             className="hero__banner-link hero__banner-link--book"
