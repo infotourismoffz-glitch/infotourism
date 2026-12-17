@@ -1,6 +1,9 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Camera } from 'lucide-react'
 import { getWhatsAppLink } from '../../lib/whatsapp'
+import { WhatsAppIcon } from './WhatsAppIcon'
+
 const currentYear = new Date().getFullYear()
+const instagramLink = 'https://www.instagram.com/info_tourism_offz?jplx=MWxtaGxkd296NHdlbg=='
 const whatsappLink = getWhatsAppLink(
   'Hello Info Tourism, I would like to make a booking enquiry. Please share available vehicles, rates, and booking details.',
 )
@@ -36,6 +39,24 @@ export function Footer() {
           <a className="site-footer__email" href="mailto:infotourismoffz@gmail.com">
             infotourismoffz@gmail.com <ArrowUpRight aria-hidden="true" size={14} />
           </a>
+          <div aria-label="Social media" className="site-footer__social">
+            <a
+              aria-label="WhatsApp"
+              href={whatsappLink}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <WhatsAppIcon />
+            </a>
+            <a
+              aria-label="Instagram"
+              href={instagramLink}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Camera aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <div className="site-footer__links">
           <div>
