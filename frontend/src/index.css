@@ -495,8 +495,9 @@ button { color: inherit; }
 }
 @media (max-width: 760px) {
   .page-shell { width: calc(100% - 42px); }
-  .site-header { height: 68px; padding-inline: 21px; }
-  .wordmark { width: 82px; height: 58px; }
+  .site-header { height: 68px; justify-content: center; padding-inline: 21px; }
+  .wordmark { position: absolute; left: 50%; width: 82px; height: 58px; transform: translateX(-50%); }
+  .site-header__actions { position: absolute; left: 21px; gap: 0; }
   .wordmark__logo { width: 82px; height: 58px; }
   .desktop-nav,.header-call,.site-header__actions > .button { display: none; }
   .menu-toggle { display: grid; place-items: center; width: 38px; height: 38px; }
