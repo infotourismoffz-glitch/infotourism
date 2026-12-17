@@ -154,6 +154,26 @@ function HomePage() {
           </div>
         </section>
 
+        <section className="testimonial-section" id="reviews">
+          <div className="testimonial-section__inner page-shell">
+            <span className="testimonial-section__quote-mark" aria-hidden="true">“</span>
+            <blockquote>
+              A comfortable, well-managed ride from start to finish.
+              <em> That is the journey we aim to deliver.</em>
+            </blockquote>
+            <div className="testimonial-section__attribution">
+              <span>PANDA TOURISM</span>
+              <span className="testimonial-section__rule" aria-hidden="true" />
+              <i>CUSTOMER EXPERIENCE</i>
+            </div>
+            <div className="testimonial-section__dots" aria-hidden="true">
+              <span className="is-active" />
+              <span />
+              <span />
+            </div>
+          </div>
+        </section>
+
       </main>
     </>
   )

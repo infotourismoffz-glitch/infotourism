@@ -72,7 +72,7 @@ button { color: inherit; }
 
 .hero { position: relative; min-height: 650px; height: min(780px, 86vh); overflow: hidden; color: #fff; background: #173454; }
 .hero__image,.hero__shade { position: absolute; inset: 0; }
-.hero__image { left: 0; background-image: url("/home-banner.png"); background-position: left center; background-size: cover; transform: none; }
+.hero__image { left: 0; background-image: url("/home-banner-new.png"); background-position: center; background-size: cover; transform: none; }
 .hero__shade { display: none; }
 .hero__copy,
 .hero__features { display: none; }
@@ -469,7 +469,7 @@ button { color: inherit; }
   .mobile-nav a { min-height: 52px; color: #fff; font-size: 15px; font-weight: 600; }
   .whatsapp-floating { right: 16px; bottom: 18px; }
   .hero { min-height: 0; height: clamp(378px, 105vw, 430px); max-height: none; }
-  .hero__image { left: 0; background-position: left 10px; background-size: auto 100%; background-repeat: no-repeat; }
+  .hero__image { left: 0; background-position: center; background-size: contain; background-repeat: no-repeat; background-color: #173454; }
   .hero__shade { background: linear-gradient(90deg,#173454ed 0%,#173454d5 43%,#17345445 100%),linear-gradient(0deg,#10253b80,transparent 38%); }
   .hero__content { align-items: center; padding-top: 50px; }
   .hero h1 { margin-top: 23px; font-size: clamp(55px, 12vw, 77px); }
