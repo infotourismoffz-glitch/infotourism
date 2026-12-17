@@ -93,6 +93,7 @@ The API returns a booking reference and `Pending` status. Confirmations must onl
 ## Production deployment
 
 - Build the frontend with `cd frontend; npm run build`; deploy `frontend/dist` to a static hosting provider and configure its SPA fallback.
+- For Vercel, keep the frontend project root set to `frontend`; `frontend/vercel.json` rewrites direct page requests to the React app.
 - Build and start the API with `cd backend; npm run build; npm start` on a Node.js host.
 - Set `MONGO_URI`, `CLIENT_ORIGIN`, and `PORT` as server environment variables. Keep database credentials and signing secrets server-side.
 - Configure the API host's TLS, logs, backups, and monitoring. Set `CLIENT_ORIGIN` to the exact deployed frontend origin.

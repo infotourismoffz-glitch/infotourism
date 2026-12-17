@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/about", "destination": "/" },
+    { "source": "/contact", "destination": "/" },
+    { "source": "/hiring", "destination": "/" },
+    { "source": "/write-review", "destination": "/" }
+  ]
+}
