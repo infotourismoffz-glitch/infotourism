@@ -50,8 +50,23 @@ function HomePage() {
     <>
       <main>
         <section className="hero" id="home">
-          <div className="hero__image" aria-hidden="true" />
-          <div className="hero__shade" aria-hidden="true" />
+          <img
+            alt="The art of driving. Your journey, your way. Book your ride or explore the fleet for city, family, group, and outstation travel."
+            className="hero__image"
+            src="/home-banner-requested.png"
+          />
+          <a
+            aria-label="Book your ride on WhatsApp"
+            className="hero__banner-link hero__banner-link--book"
+            href={rideWhatsAppLink}
+            rel="noreferrer"
+            target="_blank"
+          />
+          <a
+            aria-label="Explore the fleet"
+            className="hero__banner-link hero__banner-link--explore"
+            href="#fleet"
+          />
           <div className="hero__content page-shell">
             <motion.div
               className="hero__copy"
