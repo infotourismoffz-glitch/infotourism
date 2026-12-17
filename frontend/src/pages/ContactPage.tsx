@@ -2,7 +2,9 @@ import { useState, type FormEvent } from 'react'
 import { ArrowRight, CalendarDays, CarFront, Mail, MessageCircle, Phone, Send, UserRound } from 'lucide-react'
 import { getWhatsAppLink } from '../lib/whatsapp'
 
-const whatsappLink = getWhatsAppLink()
+const whatsappLink = getWhatsAppLink(
+  'Hello Info Tourism, I would like to contact your team about a booking or service enquiry.',
+)
 
 export function ContactPage() {
   const [statusMessage, setStatusMessage] = useState('')
@@ -25,17 +27,8 @@ export function ContactPage() {
     ].join('\n')
     const whatsappUrl = getWhatsAppLink(enquiryText)
 
-    if (whatsappUrl) {
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
-      setStatusMessage('WhatsApp opened with your enquiry. Send the message there to complete your request.')
-      return
-    }
-
-    const subject = encodeURIComponent(`Website enquiry: ${enquiryFor}`)
-    window.location.assign(
-      `mailto:infotourismoffz@gmail.com?subject=${subject}&body=${encodeURIComponent(enquiryText)}`,
-    )
-    setStatusMessage('Your email draft is ready. Send it to complete your enquiry.')
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+    setStatusMessage('WhatsApp opened with your enquiry. Send the message there to complete your request.')
   }
 
   return (
@@ -53,9 +46,9 @@ export function ContactPage() {
               <h2>Call / WhatsApp</h2>
               <a href="tel:+919843279510">+91 98432 79510</a>
               <a
-                href={whatsappLink ?? 'tel:+919843279510'}
-                rel={whatsappLink ? 'noreferrer' : undefined}
-                target={whatsappLink ? '_blank' : undefined}
+                href={whatsappLink}
+                rel="noreferrer"
+                target="_blank"
               >
                 Message us on WhatsApp <ArrowRight aria-hidden="true" size={15} />
               </a>

@@ -8,7 +8,9 @@ import {
 } from 'lucide-react'
 import { getWhatsAppLink } from '../lib/whatsapp'
 
-const whatsappLink = getWhatsAppLink('Hello, I am interested in the driver hiring opportunity.')
+const whatsappLink = getWhatsAppLink(
+  'Hello Info Tourism, I am interested in applying for the driver hiring opportunity. Please share the eligibility criteria, required documents, and next steps.',
+)
 
 export function HiringPage() {
   return (
@@ -64,9 +66,9 @@ export function HiringPage() {
           </div>
           <a
             className="hiring-page__contact"
-            href={whatsappLink ?? 'mailto:infotourismoffz@gmail.com?subject=Driver%20Hiring'}
-            rel={whatsappLink ? 'noreferrer' : undefined}
-            target={whatsappLink ? '_blank' : undefined}
+            href={whatsappLink}
+            rel="noreferrer"
+            target="_blank"
           >
             <MessageCircle aria-hidden="true" />
             <span>Interested? Contact Us</span>

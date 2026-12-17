@@ -10,7 +10,9 @@ const links = [
   { label: 'Contact', href: '/contact' },
 ]
 
-const bookingWhatsAppLink = getWhatsAppLink('Hello Info Tourism, I would like to book a car.')
+const bookingWhatsAppLink = getWhatsAppLink(
+  'Hello Info Tourism, I would like to book a car. Please share available vehicles, rates, and booking details.',
+)
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -63,10 +65,10 @@ export function Header() {
             ))}
             <a
               className="mobile-nav__book"
-              href={bookingWhatsAppLink ?? '/#booking'}
+              href={bookingWhatsAppLink}
               onClick={() => setMenuOpen(false)}
-              rel={bookingWhatsAppLink ? 'noreferrer' : undefined}
-              target={bookingWhatsAppLink ? '_blank' : undefined}
+              rel="noreferrer"
+              target="_blank"
             >
               Book a car <ArrowUpRight size={16} />
             </a>

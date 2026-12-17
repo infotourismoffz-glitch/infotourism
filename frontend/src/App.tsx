@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { FeaturedFleet, FleetSeatSelector } from './components/home/FeaturedFleet'
 import { BookingSearch } from './components/home/BookingSearch'
+import { ReviewsSection } from './components/home/ReviewsSection'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { WhatsAppFloating } from './components/layout/WhatsAppFloating'
@@ -19,14 +20,31 @@ import { getWhatsAppLink } from './lib/whatsapp'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HiringPage } from './pages/HiringPage'
+import { WriteReviewPage } from './pages/WriteReviewPage'
 
-const rideWhatsAppLink = getWhatsAppLink('Hello Info Tourism, I would like to book a ride.')
 const driverWhatsAppLink = getWhatsAppLink(
-  'Hello Info Tourism, I am interested in booking an active driver for my car.',
+  'Hello Info Tourism, I am interested in booking an active driver for my car. Please share availability, rates, and the details needed to book.',
 )
+
+function RouteScrollManager() {
+  const { hash, pathname } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    window.scrollTo(0, 0)
+  }, [hash, pathname])
+
+  return null
+}
 
 function HomePage() {
   const [selectedSeats, setSelectedSeats] = useState(5)
+  const rideWhatsAppLink = getWhatsAppLink(
+    `Hello Info Tourism, I would like to book a ${selectedSeats}-seater ride. Please share availability and pricing.`,
+  )
 
   return (
     <>
@@ -57,9 +75,9 @@ function HomePage() {
               <div className="hero__actions">
                 <a
                   className="button button--gold"
-                  href={rideWhatsAppLink ?? '#booking'}
-                  rel={rideWhatsAppLink ? 'noreferrer' : undefined}
-                  target={rideWhatsAppLink ? '_blank' : undefined}
+                  href={rideWhatsAppLink}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   Book your ride <ArrowRight size={16} />
                 </a>
@@ -105,9 +123,9 @@ function HomePage() {
             </div>
             <a
               className="driver-service__button"
-              href={driverWhatsAppLink ?? '#booking'}
-              rel={driverWhatsAppLink ? 'noreferrer' : undefined}
-              target={driverWhatsAppLink ? '_blank' : undefined}
+              href={driverWhatsAppLink}
+              rel="noreferrer"
+              target="_blank"
             >
               <UserRound aria-hidden="true" size={26} />
               <span>Book an Active Driver</span>
@@ -129,15 +147,15 @@ function HomePage() {
             <div className="services-grid">
               {services.map((service) => {
                 const serviceWhatsAppLink = getWhatsAppLink(
-                  `Hello Info Tourism, I am interested in ${service.title}.`,
+                  `Hello Info Tourism, I am interested in ${service.title}. ${service.description} Please share more details and pricing.`,
                 )
                 return (
                 <a
                   className="service-card"
-                  href={serviceWhatsAppLink ?? '#booking'}
+                  href={serviceWhatsAppLink}
                   key={service.title}
-                  rel={serviceWhatsAppLink ? 'noreferrer' : undefined}
-                  target={serviceWhatsAppLink ? '_blank' : undefined}
+                  rel="noreferrer"
+                  target="_blank"
                 >
                   <img
                     alt=""
@@ -154,26 +172,7 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="testimonial-section" id="reviews">
-          <div className="testimonial-section__inner page-shell">
-            <span className="testimonial-section__quote-mark" aria-hidden="true">“</span>
-            <blockquote>
-              A comfortable, well-managed ride from start to finish.
-              <em> That is the journey we aim to deliver.</em>
-            </blockquote>
-            <div className="testimonial-section__attribution">
-              <span>PANDA TOURISM</span>
-              <span className="testimonial-section__rule" aria-hidden="true" />
-              <i>CUSTOMER EXPERIENCE</i>
-            </div>
-            <div className="testimonial-section__dots" aria-hidden="true">
-              <span className="is-active" />
-              <span />
-              <span />
-            </div>
-          </div>
-        </section>
-
+        <ReviewsSection />
       </main>
     </>
   )
@@ -183,11 +182,13 @@ function App() {
   return (
     <>
       <Header />
+      <RouteScrollManager />
       <Routes>
         <Route element={<HomePage />} path="/" />
         <Route element={<AboutPage />} path="/about" />
         <Route element={<HiringPage />} path="/hiring" />
         <Route element={<ContactPage />} path="/contact" />
+        <Route element={<WriteReviewPage />} path="/write-review" />
         <Route element={<Navigate replace to="/" />} path="*" />
       </Routes>
       <Footer />

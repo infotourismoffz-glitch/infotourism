@@ -5,6 +5,7 @@ import helmet from 'helmet'
 import { bookingsRouter } from './routes/bookings.js'
 import { carsRouter } from './routes/cars.js'
 import { errorHandler } from './middleware/errorHandler.js'
+import { reviewsRouter } from './routes/reviews.js'
 
 export function createApp(clientOrigin: string) {
   const app = express()
@@ -19,6 +20,7 @@ export function createApp(clientOrigin: string) {
   })
   app.use('/api/cars', carsRouter)
   app.use('/api/bookings', bookingsRouter)
+  app.use('/api/reviews', reviewsRouter)
   app.use((_request, response) => {
     response.status(404).json({ error: { message: 'Route not found.' } })
   })

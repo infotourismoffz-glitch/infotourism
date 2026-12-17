@@ -1,7 +1,9 @@
 import { ArrowUpRight } from 'lucide-react'
 import { getWhatsAppLink } from '../../lib/whatsapp'
 const currentYear = new Date().getFullYear()
-const whatsappLink = getWhatsAppLink('Hello Info Tourism, I would like to make a booking enquiry.')
+const whatsappLink = getWhatsAppLink(
+  'Hello Info Tourism, I would like to make a booking enquiry. Please share available vehicles, rates, and booking details.',
+)
 
 export function Footer() {
   return (
@@ -46,9 +48,9 @@ export function Footer() {
           <div>
             <span className="site-footer__heading">PLAN YOUR RIDE</span>
             <a
-              href={whatsappLink ?? '/#booking'}
-              rel={whatsappLink ? 'noreferrer' : undefined}
-              target={whatsappLink ? '_blank' : undefined}
+              href={whatsappLink}
+              rel="noreferrer"
+              target="_blank"
             >
               Send a booking enquiry
             </a>
@@ -60,11 +62,11 @@ export function Footer() {
             <a href="/contact">Contact us</a>
             <a href="mailto:infotourismoffz@gmail.com">Email our team</a>
             <a
-              href={whatsappLink ?? '/#booking'}
-              rel={whatsappLink ? 'noreferrer' : undefined}
-              target={whatsappLink ? '_blank' : undefined}
+              href={whatsappLink}
+              rel="noreferrer"
+              target="_blank"
             >
-              {whatsappLink ? 'WhatsApp booking' : 'Booking enquiry'} <ArrowUpRight size={13} />
+              WhatsApp booking <ArrowUpRight size={13} />
             </a>
           </div>
         </div>

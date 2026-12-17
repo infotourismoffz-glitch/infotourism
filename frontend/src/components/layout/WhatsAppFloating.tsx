@@ -1,12 +1,10 @@
 import { getWhatsAppLink } from '../../lib/whatsapp'
 
 const whatsappLink = getWhatsAppLink(
-  'Hello Info Tourism, I would like to make an enquiry.',
+  'Hello Info Tourism, I would like details about booking a car, rental vehicles, or the active driver service.',
 )
 
 export function WhatsAppFloating() {
-  if (!whatsappLink) return null
-
   return (
     <a
       aria-label="Chat with Info Tourism on WhatsApp"

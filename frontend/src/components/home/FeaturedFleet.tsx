@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowRight, CircleCheck, UsersRound } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { ArrowRight, UsersRound } from 'lucide-react'
 import { getWhatsAppLink } from '../../lib/whatsapp'
 
 interface SeatSelectionProps {
@@ -8,10 +8,10 @@ interface SeatSelectionProps {
 }
 
 const seatOptions = [
-  { seats: 5, label: '5 Seater', category: 'Sedan Cars', image: '/fleet-5-seater.png', dailyRate: 2000, hourlyRate: 100, perKmRate: 13 },
-  { seats: 7, label: '7 Seater', category: 'SUV Cars', image: '/fleet-7-seater.png', dailyRate: 2400, hourlyRate: 150, perKmRate: 16 },
-  { seats: 14, label: '14 Seater', category: 'Tempo Traveller', image: '/fleet-14-seater.png', dailyRate: null, hourlyRate: null, perKmRate: null },
-  { seats: 25, label: '25 Seater', category: 'Mini Bus', image: '/fleet-25-seater.png', dailyRate: null, hourlyRate: null, perKmRate: null },
+  { seats: 5, label: '5 Seater', category: 'Sedan Cars', image: '/fleet-5-seater.png', perKmRate: 13 },
+  { seats: 7, label: '7 Seater', category: 'SUV Cars', image: '/fleet-7-seater.png', perKmRate: 16 },
+  { seats: 14, label: '14 Seater', category: 'Tempo Traveller', image: '/fleet-14-seater.png', perKmRate: null },
+  { seats: 25, label: '25 Seater', category: 'Mini Bus', image: '/fleet-25-seater.png', perKmRate: null },
 ]
 
 const rentalSeatOptions = seatOptions.filter((option) => option.seats === 5 || option.seats === 7)
@@ -46,34 +46,57 @@ export function FleetSeatSelector({ activeSeats, onSeatSelect }: SeatSelectionPr
           ))}
         </div>
       </nav>
-      {selectedFleetOption?.perKmRate != null && activeSeats === selectedFleetOption.seats && (
+      {selectedFleetOption && activeSeats === selectedFleetOption.seats && (
         <div aria-live="polite" className="fleet-seat-summary">
           <img alt={`${selectedFleetOption.label} rental car`} src={selectedFleetOption.image} />
-          <div className="fleet-seat-summary__price">
-            <strong>{selectedFleetOption.label}</strong>
-            <span>₹{selectedFleetOption.perKmRate} / km</span>
-          </div>
-          <span aria-hidden="true" className="fleet-seat-summary__divider" />
-          <div className="fleet-seat-summary__included">
-            <CircleCheck aria-hidden="true" size={28} />
-            <span>Includes Toll, Parking &amp; Waiting Charges</span>
-          </div>
+          {selectedFleetOption.perKmRate != null ? (
+            <div className="fleet-seat-summary__price">
+              <strong>{selectedFleetOption.label}</strong>
+              <span>₹{selectedFleetOption.perKmRate} / km</span>
+            </div>
+          ) : (
+            <div className="fleet-seat-summary__price">
+              <strong>{selectedFleetOption.label}</strong>
+              <a
+                className="fleet-seat-summary__contact"
+                href={getWhatsAppLink(
+                  `Hello Info Tourism, I need a ${selectedFleetOption.label} (${selectedFleetOption.category}) for a trip. Please share availability and pricing.`,
+                )}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Contact Us <ArrowRight aria-hidden="true" size={16} />
+              </a>
+            </div>
+          )}
         </div>
       )}
     </section>
   )
 }
 
-export function FeaturedFleet({ activeSeats, onSeatSelect }: SeatSelectionProps) {
+export function FeaturedFleet({ onSeatSelect }: SeatSelectionProps) {
   const [selectedRentalSeats, setSelectedRentalSeats] = useState<number | null>(null)
+  const [renterName, setRenterName] = useState('')
+  const [renterPhone, setRenterPhone] = useState('')
+  const [hasDrivingLicense, setHasDrivingLicense] = useState('')
   const selectedRentalOption = rentalSeatOptions.find(
     (option) => option.seats === selectedRentalSeats,
   )
-  const rentalWhatsAppLink = selectedRentalOption
-    ? getWhatsAppLink(
-        `Hello Info Tourism, I would like to enquire about renting a ${selectedRentalOption.label}.`,
-      )
-    : null
+
+  function handleRentalBooking(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!selectedRentalOption) return
+
+    const message = [
+      'Hello Info Tourism, I would like to book a rental car.',
+      `Vehicle: ${selectedRentalOption.label} (${selectedRentalOption.category})`,
+      `Name: ${renterName.trim()}`,
+      `Phone number: ${renterPhone.trim()}`,
+      `Driving licence: ${hasDrivingLicense || 'Not specified (optional)'}`,
+    ].join('\n')
+    window.open(getWhatsAppLink(message), '_blank', 'noopener,noreferrer')
+  }
 
   return (
     <section className="fleet-section page-shell" id="fleet">
@@ -88,14 +111,16 @@ export function FeaturedFleet({ activeSeats, onSeatSelect }: SeatSelectionProps)
       <div className="fleet-category-grid" aria-label="Choose a 5 or 7 seater rental car">
         {rentalSeatOptions.map((option) => (
           <button
-            aria-current={activeSeats === option.seats ? 'true' : undefined}
             aria-label={`${option.label}, ${option.category}`}
             aria-pressed={selectedRentalSeats === option.seats}
-            className={`fleet-category-card${activeSeats === option.seats ? ' is-active' : ''}`}
+            className={`fleet-category-card${selectedRentalSeats === option.seats ? ' is-active' : ''}`}
             key={option.seats}
             onClick={() => {
               onSeatSelect(option.seats)
               setSelectedRentalSeats(option.seats)
+              setRenterName('')
+              setRenterPhone('')
+              setHasDrivingLicense('')
             }}
             type="button"
           >
@@ -129,36 +154,49 @@ export function FeaturedFleet({ activeSeats, onSeatSelect }: SeatSelectionProps)
           <div className="rental-detail__content">
             <span className="eyebrow">{selectedRentalOption.category}</span>
             <h3>{selectedRentalOption.label}</h3>
-            <div className="rental-detail__rates">
-              <div>
-                <span>24 Hours</span>
-                <strong>
-                  {selectedRentalOption.dailyRate == null
-                    ? 'On request'
-                    : `₹${selectedRentalOption.dailyRate.toLocaleString('en-IN')}`}
-                </strong>
-              </div>
-              <div>
-                <span>Per Hour</span>
-                <strong>
-                  {selectedRentalOption.hourlyRate == null
-                    ? 'On request'
-                    : `₹${selectedRentalOption.hourlyRate.toLocaleString('en-IN')}`}
-                </strong>
-              </div>
-            </div>
-            <p className="rental-detail__terms">
-              Diesel charges and any damage to the vehicle during the rental period are the renter’s responsibility.
-            </p>
           </div>
-          <a
-            className="rental-detail__book"
-            href={rentalWhatsAppLink ?? '#booking'}
-            rel={rentalWhatsAppLink ? 'noreferrer' : undefined}
-            target={rentalWhatsAppLink ? '_blank' : undefined}
-          >
-            Book Now <ArrowRight aria-hidden="true" size={18} />
-          </a>
+          <form className="rental-detail__form" onSubmit={handleRentalBooking}>
+            <label className="rental-detail__field">
+              <span>Your name</span>
+              <input
+                autoComplete="name"
+                maxLength={80}
+                minLength={2}
+                onChange={(event) => setRenterName(event.target.value)}
+                placeholder="Enter your name"
+                required
+                value={renterName}
+              />
+            </label>
+            <label className="rental-detail__field">
+              <span>Phone number</span>
+              <input
+                autoComplete="tel"
+                inputMode="tel"
+                maxLength={20}
+                onChange={(event) => setRenterPhone(event.target.value)}
+                pattern="\+?[0-9\s()-]{8,20}"
+                placeholder="Enter your phone number"
+                required
+                type="tel"
+                value={renterPhone}
+              />
+            </label>
+            <label className="rental-detail__field">
+              <span>Do you have a driving licence? <small>(Optional)</small></span>
+              <select
+                onChange={(event) => setHasDrivingLicense(event.target.value)}
+                value={hasDrivingLicense}
+              >
+                <option value="">Prefer not to say</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <button className="rental-detail__book" type="submit">
+              Book Now <ArrowRight aria-hidden="true" size={18} />
+            </button>
+          </form>
         </section>
       )}
     </section>

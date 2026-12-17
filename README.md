@@ -23,8 +23,8 @@ backend/
 
 ## Current foundation
 
-- Responsive customer homepage with mobile navigation, service highlights, and booking enquiries.
-- The banner offers 5-, 7-, 14-, and 25-seat selectors. Selecting 5 or 7 seats shows rates of ₹14/km or ₹16/km, with toll, parking, and waiting charges included. Rental Cars shows 5- and 7-seat options with rates of ₹2,000 per 24 hours / ₹100 per hour and ₹2,400 per 24 hours / ₹150 per hour, respectively. Diesel and vehicle damage during rental are the renter's responsibility; these options do not represent confirmed availability.
+- Responsive customer homepage with mobile navigation, service highlights, booking enquiries, and customer reviews stored in MongoDB.
+- The banner offers 5-, 7-, 14-, and 25-seat selectors. Selecting 5 or 7 seats shows per-kilometre rates; 14- and 25-seat selections link to WhatsApp for availability and pricing. Rental Cars offers 5- and 7-seat options with a WhatsApp booking action; rental details are confirmed by enquiry.
 - Booking search collects trip details and submits an enquiry; it does not guarantee live availability.
 - `POST /api/bookings` validates customer and journey details, generates a unique booking reference, and stores the request as **Pending**. It does not confirm availability, price, or the reservation.
 - Vehicle registration numbers are excluded from public car responses.
@@ -41,7 +41,7 @@ Authentication, admin operations, customer booking history, calendar conflict ch
 ## Local development
 
 1. Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI` to your own database connection string. Never commit `.env`.
-2. Optionally copy `frontend/.env.example` to `frontend/.env.local`; set `VITE_API_URL` only when your API has a separate origin, and set `VITE_WHATSAPP_NUMBER` (digits only) to enable the WhatsApp link.
+2. Optionally copy `frontend/.env.example` to `frontend/.env.local`; set `VITE_API_URL` only when your API has a separate origin. The WhatsApp links use the published contact number by default; set `VITE_WHATSAPP_NUMBER` (digits only) only to override it.
 3. Install and start the API:
 
    ```powershell
@@ -66,6 +66,10 @@ The Vite development server proxies `/api` requests to `http://localhost:4000`. 
 - `GET /api/cars?category=&fuelType=&minSeats=&maxPrice=&availability=&limit=`
 - `GET /api/cars/:id`
 - `POST /api/bookings`
+- `GET /api/reviews`
+- `POST /api/reviews`
+
+Customer reviews are published on the homepage immediately after submission. Visitors can open the separate `/write-review` page from the homepage to submit a review. Review submissions are limited to five per IP address per 15 minutes.
 
 Booking request body:
 
@@ -93,4 +97,4 @@ The API returns a booking reference and `Pending` status. Confirmations must onl
 - Set `MONGO_URI`, `CLIENT_ORIGIN`, and `PORT` as server environment variables. Keep database credentials and signing secrets server-side.
 - Configure the API host's TLS, logs, backups, and monitoring. Set `CLIENT_ORIGIN` to the exact deployed frontend origin.
 - Serve the API and frontend on HTTPS. Configure the frontend `VITE_API_URL` only when the API is on a different origin; otherwise use the same-origin `/api` path.
-- Replace the sample Aurel brand, email, social profile, destination imagery, and editorial copy with the operator's approved production details. Set `VITE_WHATSAPP_NUMBER` (digits only, including country code) to enable the WhatsApp link.
+- Replace the sample Aurel brand, email, social profile, destination imagery, and editorial copy with the operator's approved production details. Set `VITE_WHATSAPP_NUMBER` (digits only, including country code) only to override the default WhatsApp contact number.

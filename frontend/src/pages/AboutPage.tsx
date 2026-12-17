@@ -8,7 +8,9 @@ import {
 } from 'lucide-react'
 import { getWhatsAppLink } from '../lib/whatsapp'
 
-const aboutWhatsAppLink = getWhatsAppLink('Hello Info Tourism, I would like to know more about your services.')
+const aboutWhatsAppLink = getWhatsAppLink(
+  'Hello Info Tourism, I would like to know about car rental, outstation travel, and driver services. Please share the details.',
+)
 
 export function AboutPage() {
   return (
@@ -46,9 +48,9 @@ export function AboutPage() {
             </div>
             <a
               className="about-section__button"
-              href={aboutWhatsAppLink ?? '/#booking'}
-              rel={aboutWhatsAppLink ? 'noreferrer' : undefined}
-              target={aboutWhatsAppLink ? '_blank' : undefined}
+              href={aboutWhatsAppLink}
+              rel="noreferrer"
+              target="_blank"
             >
               Get in Touch <ArrowRight aria-hidden="true" size={19} />
             </a>
