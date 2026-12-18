@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ReviewCard } from '../reviews/ReviewCard'
 import { getReviews, type Review } from '../../services/reviews'
+
+const reviewsPerPage = 2
 
 export function ReviewsSection() {
   const [reviews, setReviews] = useState<Review[]>([])
+  const [reviewPage, setReviewPage] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
+  const pageCount = Math.ceil(reviews.length / reviewsPerPage)
 
   useEffect(() => {
     getReviews()
@@ -26,37 +31,45 @@ export function ReviewsSection() {
           <p>Read about the journeys and experiences shared by our travellers.</p>
         </header>
 
+        <div className="reviews-section__actions reviews-section__actions--write">
+          <Link className="review-write-link" to="/write-review">
+            Write a review
+          </Link>
+        </div>
+
         {loadError && <p className="reviews-section__message" role="alert">{loadError}</p>}
         {isLoading ? (
           <p className="reviews-section__message" role="status">Loading reviews…</p>
         ) : reviews.length > 0 ? (
-          <div className="reviews-grid">
-            {reviews.map((review) => (
-              <article className="review-card" key={review.id}>
-                <div aria-label={`${review.rating} out of 5 stars`} className="review-card__stars" role="img">
-                  {Array.from({ length: 5 }, (_, index) => (
-                    <Star
-                      aria-hidden="true"
-                      fill={index < review.rating ? 'currentColor' : 'none'}
-                      key={index}
-                      size={16}
-                    />
-                  ))}
-                </div>
-                <h3>{review.category}</h3>
-                <p className="review-card__text">{review.text}</p>
-                <div className="review-card__author">
-                  <strong>{review.name}</strong>
-                  <time dateTime={review.createdAt}>
-                    {new Date(review.createdAt).toLocaleDateString('en-IN', {
-                      day: 'numeric',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </time>
-                </div>
-              </article>
-            ))}
+          <div className="reviews-carousel">
+            <div aria-live="polite" className="reviews-grid reviews-grid--preview">
+              {reviews.slice(reviewPage * reviewsPerPage, (reviewPage + 1) * reviewsPerPage).map((review) => (
+                <ReviewCard key={review.id} review={review} />
+              ))}
+            </div>
+            {pageCount > 1 && (
+              <div aria-label="Review pages" className="reviews-carousel__controls">
+                <button
+                  aria-label="Show previous reviews"
+                  disabled={reviewPage === 0}
+                  onClick={() => setReviewPage((page) => page - 1)}
+                  type="button"
+                >
+                  <ChevronLeft aria-hidden="true" size={19} />
+                </button>
+                <span aria-label={`Page ${reviewPage + 1} of ${pageCount}`}>
+                  {reviewPage + 1} / {pageCount}
+                </span>
+                <button
+                  aria-label="Show next reviews"
+                  disabled={reviewPage === pageCount - 1}
+                  onClick={() => setReviewPage((page) => page + 1)}
+                  type="button"
+                >
+                  <ChevronRight aria-hidden="true" size={19} />
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           !loadError && (
@@ -67,8 +80,8 @@ export function ReviewsSection() {
         )}
 
         <div className="reviews-section__actions">
-          <Link className="review-write-link" to="/write-review">
-            Write a review <ArrowRight aria-hidden="true" size={17} />
+          <Link className="review-write-link review-write-link--all" to="/reviews">
+            See all reviews
           </Link>
         </div>
       </div>

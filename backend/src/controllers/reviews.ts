@@ -28,7 +28,7 @@ function serializeReview(review: {
 }
 
 export async function listReviews(_request: Request, response: Response): Promise<void> {
-  const reviews = await ReviewModel.find().sort({ createdAt: -1 }).limit(30)
+  const reviews = await ReviewModel.find().sort({ createdAt: -1 })
   response.json({ data: reviews.map(serializeReview) })
 }
 

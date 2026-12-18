@@ -21,6 +21,7 @@ import { getWhatsAppLink } from './lib/whatsapp'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HiringPage } from './pages/HiringPage'
+import { ReviewsPage } from './pages/ReviewsPage'
 import { WriteReviewPage } from './pages/WriteReviewPage'
 
 function RouteScrollManager() {
@@ -244,6 +245,7 @@ function App() {
         <Route element={<AboutPage />} path="/about" />
         <Route element={<HiringPage />} path="/hiring" />
         <Route element={<ContactPage />} path="/contact" />
+        <Route element={<ReviewsPage />} path="/reviews" />
         <Route element={<WriteReviewPage />} path="/write-review" />
         <Route element={<Navigate replace to="/" />} path="*" />
       </Routes>
