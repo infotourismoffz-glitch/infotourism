@@ -51,7 +51,7 @@ function HomePage() {
           <picture className="hero__picture">
             <source media="(max-width: 760px)" srcSet="/home-banner-mobile.png" />
             <img
-              alt="The art of driving. Your journey, your way. Book your ride or explore the fleet for city, family, group, and outstation travel."
+              alt="The art of driving. Book your ride or call emergency booking at 8675466463. A car drives along a mountain road."
               className="hero__image"
               src="/home-banner-requested.png"
             />
@@ -64,10 +64,13 @@ function HomePage() {
             target="_blank"
           />
           <a
-            aria-label="Explore the fleet"
-            className="hero__banner-link hero__banner-link--explore"
-            href="#fleet"
-          />
+            aria-label="Emergency booking phone number 8675466463"
+            className="hero__emergency-link"
+            href="tel:8675466463"
+          >
+            <Phone aria-hidden="true" size={15} />
+            <span>Ph no: 8675466463</span>
+          </a>
           <div className="hero__content page-shell">
             <motion.div
               className="hero__copy"
