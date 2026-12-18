@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Clock3,
   Headphones,
+  Phone,
   ShieldCheck,
   UserRound,
 } from 'lucide-react'
@@ -21,10 +22,6 @@ import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HiringPage } from './pages/HiringPage'
 import { WriteReviewPage } from './pages/WriteReviewPage'
-
-const driverWhatsAppLink = getWhatsAppLink(
-  'Hello Info Tourism, I am interested in booking an active driver for my car. Please share availability, rates, and the details needed to book.',
-)
 
 function RouteScrollManager() {
   const { hash, pathname } = useLocation()
@@ -88,7 +85,7 @@ function HomePage() {
               </h1>
               <p>
                 From everyday rides to unforgettable road trips,
-                discover the right vehicle for every adventure with Panda Tourism.
+                discover the right vehicle for every adventure with Info Tourism.
               </p>
               <div className="hero__actions">
                 <a
@@ -139,16 +136,57 @@ function HomePage() {
                 <span>24/7 Support</span>
               </div>
             </div>
-            <a
-              className="driver-service__button"
-              href={driverWhatsAppLink}
-              rel="noreferrer"
-              target="_blank"
+            <form
+              className="driver-service__form"
+              onSubmit={(event) => {
+                event.preventDefault()
+                const formData = new FormData(event.currentTarget)
+                const name = String(formData.get('name') ?? '').trim()
+                const mobileNumber = String(formData.get('mobileNumber') ?? '').trim()
+                const whatsappUrl = getWhatsAppLink([
+                  'Hello Info Tourism, I am interested in booking an active driver for my car.',
+                  `Name: ${name}`,
+                  `Mobile number: ${mobileNumber}`,
+                  'Please share availability, rates, and the details needed to book.',
+                ].join('\n'))
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer')
+              }}
             >
-              <UserRound aria-hidden="true" size={26} />
-              <span>Book an Active Driver</span>
-              <ArrowRight aria-hidden="true" size={24} />
-            </a>
+              <label className="booking-search-field">
+                <span>Your Name</span>
+                <span className="booking-search-field__control">
+                  <UserRound aria-hidden="true" size={19} />
+                  <input
+                    autoComplete="name"
+                    maxLength={100}
+                    minLength={2}
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </span>
+              </label>
+              <label className="booking-search-field">
+                <span>Mobile Number</span>
+                <span className="booking-search-field__control">
+                  <Phone aria-hidden="true" size={19} />
+                  <input
+                    autoComplete="tel"
+                    inputMode="tel"
+                    maxLength={20}
+                    name="mobileNumber"
+                    pattern="\+?[0-9\s()-]{8,20}"
+                    placeholder="Enter your mobile number"
+                    required
+                  />
+                </span>
+              </label>
+              <button className="driver-service__button" type="submit">
+                <UserRound aria-hidden="true" size={26} />
+                <span>Book an Active Driver</span>
+                <ArrowRight aria-hidden="true" size={24} />
+              </button>
+            </form>
           </div>
         </section>
 

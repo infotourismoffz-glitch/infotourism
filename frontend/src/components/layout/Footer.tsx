@@ -1,4 +1,4 @@
-import { ArrowUpRight, Camera } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { getWhatsAppLink } from '../../lib/whatsapp'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
@@ -32,8 +32,8 @@ export function Footer() {
       </div>
       <div className="site-footer__main page-shell">
         <div className="site-footer__brand">
-          <a aria-label="Panda Tourism home" className="site-footer__logo" href="/#home">
-            <img alt="Panda Tourism" src="/panda-tourism-logo.png" />
+          <a aria-label="Info Tourism home" className="site-footer__logo" href="/#home">
+            <img alt="Info Tourism" src="/panda-tourism-logo.png" />
           </a>
           <p>Comfortable rides for everyday journeys and adventures farther afield.</p>
           <a className="site-footer__email" href="mailto:infotourismoffz@gmail.com">
@@ -54,7 +54,11 @@ export function Footer() {
               rel="noreferrer"
               target="_blank"
             >
-              <Camera aria-hidden="true" />
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                <rect height="18" rx="5" stroke="currentColor" strokeWidth="1.8" width="18" x="3" y="3" />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
             </a>
           </div>
         </div>
@@ -93,7 +97,7 @@ export function Footer() {
         </div>
       </div>
       <div className="site-footer__bottom page-shell">
-        <span>© {currentYear} Panda Tourism. All rights reserved.</span>
+        <span>© {currentYear} Info Tourism. All rights reserved.</span>
         <span>MADE FOR THE WAY YOU MOVE.</span>
       </div>
     </footer>

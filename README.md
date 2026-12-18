@@ -1,4 +1,4 @@
-# Aurel Motoring Co.
+# Info Tourism
 
 Premium car-hire and travel booking platform. This repository is organized as a React customer app and a TypeScript/Express API backed by MongoDB.
 

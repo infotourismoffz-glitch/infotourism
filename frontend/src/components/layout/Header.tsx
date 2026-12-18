@@ -19,9 +19,9 @@ export function Header() {
 
   return (
     <header className="site-header">
-      <a aria-label="Panda Tourism home" className="wordmark" href="/#home">
+      <a aria-label="Info Tourism home" className="wordmark" href="/#home">
         <img
-          alt="Panda Tourism"
+          alt="Info Tourism"
           className="wordmark__logo"
           src="/panda-tourism-logo.png"
         />
