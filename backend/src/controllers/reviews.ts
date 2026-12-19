@@ -10,7 +10,7 @@ const reviewInputSchema = z.object({
   photoUrl: z.string().refine(
     (value) => /^data:image\/(png|jpeg|webp|gif);base64,/.test(value),
     'Please upload a valid image.',
-  ).max(700000).optional(),
+  ).max(4200000).optional(),
 })
 
 function serializeReview(review: {

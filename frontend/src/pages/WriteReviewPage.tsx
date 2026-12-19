@@ -7,6 +7,79 @@ import {
   type ReviewCategory,
 } from '../services/reviews'
 
+const MAX_PHOTO_SIZE = 3 * 1024 * 1024
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '')
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+}
+
+function loadImage(sourceUrl: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const image = new Image()
+    image.onload = () => resolve(image)
+    image.onerror = () => reject(new Error('Unable to load image'))
+    image.src = sourceUrl
+  })
+}
+
+function canvasToBlob(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => blob ? resolve(blob) : reject(new Error('Unable to compress image')),
+      'image/jpeg',
+      quality,
+    )
+  })
+}
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '')
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+}
+
+async function compressPhoto(sourceUrl: string): Promise<string> {
+  const image = await loadImage(sourceUrl)
+  const maxDimension = 2400
+  const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight))
+  let width = Math.max(1, Math.round(image.naturalWidth * scale))
+  let height = Math.max(1, Math.round(image.naturalHeight * scale))
+  let quality = 0.88
+
+  while (true) {
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const context = canvas.getContext('2d')
+    if (!context) throw new Error('Canvas is unavailable')
+
+    context.fillStyle = '#ffffff'
+    context.fillRect(0, 0, width, height)
+    context.drawImage(image, 0, 0, width, height)
+
+    const blob = await canvasToBlob(canvas, quality)
+    if (blob.size <= MAX_PHOTO_SIZE || (width <= 640 && quality <= 0.55)) {
+      return blobToDataUrl(blob)
+    }
+
+    if (quality > 0.55) {
+      quality -= 0.12
+    } else {
+      width = Math.round(width * 0.82)
+      height = Math.round(height * 0.82)
+      quality = 0.72
+    }
+  }
+}
+
 export function WriteReviewPage() {
   const navigate = useNavigate()
   const [submitError, setSubmitError] = useState('')
@@ -19,7 +92,7 @@ export function WriteReviewPage() {
   const uploadInputRef = useRef<HTMLInputElement>(null)
   const cameraInputRef = useRef<HTMLInputElement>(null)
 
-  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+  async function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
     setSubmitError('')
 
@@ -32,15 +105,20 @@ export function WriteReviewPage() {
       event.target.value = ''
       return
     }
-    if (file.size > 500 * 1024) {
-      setSubmitError('Please choose an image smaller than 500 KB.')
+    if (file.size > 3 * 1024 * 1024) {
+      setSubmitError('Please choose an image smaller than 3 MB.')
       event.target.value = ''
       return
     }
 
-    const reader = new FileReader()
-    reader.onload = () => setPhoto(typeof reader.result === 'string' ? reader.result : '')
-    reader.readAsDataURL(file)
+    try {
+      const sourceUrl = await readFileAsDataUrl(file)
+      const compressed = await compressPhoto(sourceUrl)
+      setPhoto(compressed)
+    } catch {
+      setSubmitError('Unable to process this image. Please choose another photo.')
+      event.target.value = ''
+    }
   }
 
   function removePhoto() {
