@@ -1,4 +1,5 @@
-import { Star } from 'lucide-react'
+import { useState } from 'react'
+import { ImageOff, Star } from 'lucide-react'
 import type { Review } from '../../services/reviews'
 
 interface ReviewCardProps {
@@ -6,6 +7,9 @@ interface ReviewCardProps {
 }
 
 export function ReviewCard({ review }: ReviewCardProps) {
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string>()
+  const photoFailed = failedPhotoUrl === review.photoUrl
+
   return (
     <article className="review-card">
       <div aria-label={`${review.rating} out of 5 stars`} className="review-card__stars" role="img">
@@ -19,9 +23,22 @@ export function ReviewCard({ review }: ReviewCardProps) {
         ))}
       </div>
       <h3>{review.category}</h3>
-      {review.photoUrl && (
-        <img className="review-card__photo" src={review.photoUrl} alt={`${review.category} review`} />
-      )}
+      {review.photoUrl && !photoFailed ? (
+        <div className="review-card__photo-frame">
+          <img
+            className="review-card__photo"
+            src={review.photoUrl}
+            alt={`${review.category} review by ${review.name}`}
+            loading="lazy"
+            onError={() => setFailedPhotoUrl(review.photoUrl)}
+          />
+        </div>
+      ) : review.photoUrl ? (
+        <div className="review-card__photo-fallback" role="img" aria-label="Photo unavailable">
+          <ImageOff aria-hidden="true" size={22} />
+          <span>Photo unavailable</span>
+        </div>
+      ) : null}
       <p className="review-card__text">{review.text}</p>
       <div className="review-card__author">
         <strong>{review.name}</strong>

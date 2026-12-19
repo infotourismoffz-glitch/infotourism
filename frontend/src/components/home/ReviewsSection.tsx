@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom'
 import { ReviewCard } from '../reviews/ReviewCard'
 import { getReviews, type Review } from '../../services/reviews'
 
-const reviewsPerPage = 2
-
 export function ReviewsSection() {
   const [reviews, setReviews] = useState<Review[]>([])
   const [reviewPage, setReviewPage] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
+  const [reviewsPerPage, setReviewsPerPage] = useState(() =>
+    typeof window === 'undefined' ? 2 : window.matchMedia('(max-width: 760px)').matches ? 1 : 2,
+  )
   const pageCount = Math.ceil(reviews.length / reviewsPerPage)
 
   useEffect(() => {
@@ -20,6 +21,17 @@ export function ReviewsSection() {
         setLoadError(error instanceof Error ? error.message : 'Unable to load reviews.')
       })
       .finally(() => setIsLoading(false))
+  }, [])
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 760px)')
+    const handleChange = () => {
+      setReviewsPerPage(mediaQuery.matches ? 1 : 2)
+      setReviewPage(0)
+    }
+
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
   }, [])
 
   return (
@@ -57,9 +69,6 @@ export function ReviewsSection() {
                 >
                   <ChevronLeft aria-hidden="true" size={19} />
                 </button>
-                <span aria-label={`Page ${reviewPage + 1} of ${pageCount}`}>
-                  {reviewPage + 1} / {pageCount}
-                </span>
                 <button
                   aria-label="Show next reviews"
                   disabled={reviewPage === pageCount - 1}
@@ -70,6 +79,16 @@ export function ReviewsSection() {
                 </button>
               </div>
             )}
+            <div className="reviews-carousel__footer">
+              {pageCount > 1 && (
+                <span aria-label={`Page ${reviewPage + 1} of ${pageCount}`}>
+                  {reviewPage + 1} / {pageCount}
+                </span>
+              )}
+              <Link className="review-write-link review-write-link--all" to="/reviews">
+                See all reviews
+              </Link>
+            </div>
           </div>
         ) : (
           !loadError && (
@@ -79,11 +98,6 @@ export function ReviewsSection() {
           )
         )}
 
-        <div className="reviews-section__actions">
-          <Link className="review-write-link review-write-link--all" to="/reviews">
-            See all reviews
-          </Link>
-        </div>
       </div>
     </section>
   )

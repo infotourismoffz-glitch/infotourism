@@ -24,8 +24,9 @@ export function WriteReviewPage() {
     if (!file) {
       return
     }
-    if (!file.type.startsWith('image/')) {
-      setSubmitError('Please upload a valid image file.')
+    const supportedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+    if (!supportedTypes.includes(file.type)) {
+      setSubmitError('Please upload a JPG, PNG, WEBP, or GIF image.')
       event.target.value = ''
       return
     }
