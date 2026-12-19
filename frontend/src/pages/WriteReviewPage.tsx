@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, Star } from 'lucide-react'
+import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { ArrowLeft, ArrowRight, ImagePlus, Star, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   createReview,
@@ -15,6 +15,30 @@ export function WriteReviewPage() {
   const [category, setCategory] = useState<ReviewCategory | ''>('')
   const [rating, setRating] = useState(0)
   const [text, setText] = useState('')
+  const [photo, setPhoto] = useState('')
+
+  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    setSubmitError('')
+
+    if (!file) {
+      return
+    }
+    if (!file.type.startsWith('image/')) {
+      setSubmitError('Please upload a valid image file.')
+      event.target.value = ''
+      return
+    }
+    if (file.size > 500 * 1024) {
+      setSubmitError('Please choose an image smaller than 500 KB.')
+      event.target.value = ''
+      return
+    }
+
+    const reader = new FileReader()
+    reader.onload = () => setPhoto(typeof reader.result === 'string' ? reader.result : '')
+    reader.readAsDataURL(file)
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -36,6 +60,7 @@ export function WriteReviewPage() {
         category,
         rating,
         text: text.trim(),
+        photoUrl: photo || undefined,
       })
       navigate('/#reviews')
     } catch (error) {
@@ -118,6 +143,30 @@ export function WriteReviewPage() {
                 value={text}
               />
             </label>
+            <div className="review-form__photo review-form__field--full">
+              <label className="review-form__photo-label" htmlFor="review-photo">
+                <ImagePlus aria-hidden="true" size={18} />
+                <span>Upload a photo <small>(optional)</small></span>
+              </label>
+              <input
+                accept="image/*"
+                id="review-photo"
+                onChange={handlePhotoChange}
+                type="file"
+              />
+              {photo && (
+                <div className="review-form__photo-preview">
+                  <img alt="Review photo preview" src={photo} />
+                  <button
+                    aria-label="Remove uploaded photo"
+                    onClick={() => setPhoto('')}
+                    type="button"
+                  >
+                    <X aria-hidden="true" size={16} />
+                  </button>
+                </div>
+              )}
+            </div>
             <button className="review-form__submit" disabled={isSubmitting} type="submit">
               {isSubmitting ? 'Submitting…' : 'Submit review'}
               {!isSubmitting && <ArrowRight aria-hidden="true" size={17} />}

@@ -7,6 +7,10 @@ const reviewInputSchema = z.object({
   rating: z.number().int().min(1).max(5),
   category: z.enum(reviewCategories),
   text: z.string().trim().min(10).max(1000),
+  photoUrl: z.string().refine(
+    (value) => /^data:image\/(png|jpeg|webp|gif);base64,/.test(value),
+    'Please upload a valid image.',
+  ).max(700000).optional(),
 })
 
 function serializeReview(review: {
@@ -16,6 +20,7 @@ function serializeReview(review: {
   category: string
   text: string
   createdAt: Date
+  photoUrl?: string | null
 }) {
   return {
     id: review.id,
@@ -23,6 +28,7 @@ function serializeReview(review: {
     rating: review.rating,
     category: review.category,
     text: review.text,
+    photoUrl: review.photoUrl ?? undefined,
     createdAt: review.createdAt.toISOString(),
   }
 }

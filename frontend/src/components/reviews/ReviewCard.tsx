@@ -19,6 +19,9 @@ export function ReviewCard({ review }: ReviewCardProps) {
         ))}
       </div>
       <h3>{review.category}</h3>
+      {review.photoUrl && (
+        <img className="review-card__photo" src={review.photoUrl} alt={`${review.category} review`} />
+      )}
       <p className="review-card__text">{review.text}</p>
       <div className="review-card__author">
         <strong>{review.name}</strong>

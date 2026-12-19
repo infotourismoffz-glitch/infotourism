@@ -15,6 +15,7 @@ export interface Review {
   rating: number
   category: ReviewCategory
   text: string
+  photoUrl?: string
   createdAt: string
 }
 
@@ -23,6 +24,7 @@ export interface NewReview {
   rating: number
   category: ReviewCategory
   text: string
+  photoUrl?: string
 }
 
 interface ApiError {
