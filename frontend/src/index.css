@@ -342,8 +342,11 @@ button { color: inherit; }
 .review-form__field input:focus,.review-form__field select:focus,.review-form__field textarea:focus { border-color: #9c835a; box-shadow: 0 0 0 3px rgba(201,149,61,.12); }
 .review-form__field--full { grid-column: 1 / -1; }
 .review-form__photo { display: grid; gap: 8px; }
-.review-form__photo-label { display: inline-flex; width: fit-content; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 1px dashed #9c835a; border-radius: 8px; color: #173454; background: #fffdfa; cursor: pointer; font-size: 12px; font-weight: 700; }
-.review-form__photo-label small { color: #71808a; font-weight: 500; }
+.review-form__photo-title { color: #262c2b; font-size: 12px; font-weight: 600; }
+.review-form__photo-title small { color: #71808a; font-weight: 500; }
+.review-form__photo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-form__photo-label { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px dashed #9c835a; border-radius: 8px; color: #173454; background: #fffdfa; cursor: pointer; font-size: 12px; font-weight: 700; }
+.review-form__photo-label:hover { border-style: solid; background: #fbf7ee; }
 .review-form__photo input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .review-form__photo-preview { position: relative; width: 120px; height: 90px; overflow: hidden; border: 1px solid #e1dcd2; border-radius: 8px; }
 .review-form__photo-preview img { width: 100%; height: 100%; object-fit: cover; }

@@ -1,5 +1,5 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { ArrowLeft, ArrowRight, ImagePlus, Star, X } from 'lucide-react'
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { ArrowLeft, ArrowRight, Camera, ImagePlus, Star, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   createReview,
@@ -16,6 +16,8 @@ export function WriteReviewPage() {
   const [rating, setRating] = useState(0)
   const [text, setText] = useState('')
   const [photo, setPhoto] = useState('')
+  const uploadInputRef = useRef<HTMLInputElement>(null)
+  const cameraInputRef = useRef<HTMLInputElement>(null)
 
   function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
@@ -39,6 +41,12 @@ export function WriteReviewPage() {
     const reader = new FileReader()
     reader.onload = () => setPhoto(typeof reader.result === 'string' ? reader.result : '')
     reader.readAsDataURL(file)
+  }
+
+  function removePhoto() {
+    setPhoto('')
+    if (uploadInputRef.current) uploadInputRef.current.value = ''
+    if (cameraInputRef.current) cameraInputRef.current.value = ''
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -145,14 +153,32 @@ export function WriteReviewPage() {
               />
             </label>
             <div className="review-form__photo review-form__field--full">
-              <label className="review-form__photo-label" htmlFor="review-photo">
-                <ImagePlus aria-hidden="true" size={18} />
-                <span>Upload a photo <small>(optional)</small></span>
-              </label>
+              <span className="review-form__photo-title">
+                Photo <small>(optional)</small>
+              </span>
+              <div className="review-form__photo-actions">
+                <label className="review-form__photo-label" htmlFor="review-photo-upload">
+                  <ImagePlus aria-hidden="true" size={18} />
+                  <span>Upload photo</span>
+                </label>
+                <label className="review-form__photo-label" htmlFor="review-photo-camera">
+                  <Camera aria-hidden="true" size={18} />
+                  <span>Take the photo</span>
+                </label>
+              </div>
               <input
-                accept="image/*"
-                id="review-photo"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                id="review-photo-upload"
                 onChange={handlePhotoChange}
+                ref={uploadInputRef}
+                type="file"
+              />
+              <input
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                capture="environment"
+                id="review-photo-camera"
+                onChange={handlePhotoChange}
+                ref={cameraInputRef}
                 type="file"
               />
               {photo && (
@@ -160,7 +186,7 @@ export function WriteReviewPage() {
                   <img alt="Review photo preview" src={photo} />
                   <button
                     aria-label="Remove uploaded photo"
-                    onClick={() => setPhoto('')}
+                    onClick={removePhoto}
                     type="button"
                   >
                     <X aria-hidden="true" size={16} />
